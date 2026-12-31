@@ -1,0 +1,6 @@
+# Preserve the map tiles exactly on every platform.
+*.pbf binary
+*.webp binary
+*.jpg binary
+*.png binary
+*.woff2 binary
