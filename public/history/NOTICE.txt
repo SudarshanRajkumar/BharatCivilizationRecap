@@ -1,0 +1,6 @@
+Historical Basemaps by André Ourednik and contributors
+https://github.com/aourednik/historical-basemaps
+Modified by BharatCiv on 2026-12-31. Regional extracts clipped to 59–101 E,
+4–39 N, filtered, repaired, simplified and rounded with reduced attributes.
+The editable GeoJSON and conversion script in this directory are distributed
+under the GNU General Public License version 3. See COPYING.txt and convert.txt.
