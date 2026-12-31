@@ -2,6 +2,8 @@
 
 BharatCiv is an interactive regional atlas and a separate, seeded civilization sandbox. In the sandbox you can also walk into your towns: a playable 3D voxel world where you start with empty hands and build a settlement. This edition prioritizes present-day India, the eight northeastern states and a curated historical record. It runs from static files after the Next.js build. Geography, terrain, fonts, historical data and the worker are bundled locally.
 
+Game concept and planning assistance by **ChatGPT**.
+
 ## Run on your Mac
 
 Use Node.js 22.12 or later in the 22 series, or Node.js 24. Development and build checks used Node.js 24. Unzip the project, open Terminal in the directory containing package.json and run the following commands.
