@@ -1,7 +1,8 @@
 import type { StyleSpecification, Map as GLMap, ExpressionSpecification } from 'maplibre-gl'
 import { population, snapshot, type Layer } from './atlas'
 import type { useAtlas } from './store'
-const tiles = (dir: string, ext: string) => [location.origin + '/' + dir + '/{z}/{x}/{y}.' + ext]
+import { base } from './base'
+const tiles = (dir: string, ext: string) => [location.origin + base + '/' + dir + '/{z}/{x}/{y}.' + ext]
 export function basemap(): StyleSpecification {
   const pop = [
     'match',
@@ -28,11 +29,11 @@ export function basemap(): StyleSpecification {
         minzoom: 2,
         maxzoom: 6,
       },
-      nations: { type: 'geojson', data: '/geo/nations.json' },
-      states: { type: 'geojson', data: '/geo/states.json', promoteId: 'code', tolerance: 0.2 },
-      india: { type: 'geojson', data: '/geo/india.json', tolerance: 0.18 },
-      river: { type: 'geojson', data: '/geo/rivers.json' },
-      lake: { type: 'geojson', data: '/geo/lakes.json' },
+      nations: { type: 'geojson', data: base + '/geo/nations.json' },
+      states: { type: 'geojson', data: base + '/geo/states.json', promoteId: 'code', tolerance: 0.2 },
+      india: { type: 'geojson', data: base + '/geo/india.json', tolerance: 0.18 },
+      river: { type: 'geojson', data: base + '/geo/rivers.json' },
+      lake: { type: 'geojson', data: base + '/geo/lakes.json' },
       old: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
       network: {
         type: 'vector',
@@ -236,7 +237,7 @@ export function styler(map: GLMap, error: (msg: string) => void) {
       const source = map.getSource<import('maplibre-gl').GeoJSONSource>('old')!
       source.setData({ type: 'FeatureCollection', features: [] })
       if (y)
-        fetch('/history/' + y + '.json')
+        fetch(base + '/history/' + y + '.json')
           .then((r) => r.json())
           .then((data) => {
             if (old !== y || !map.getSource('old')) return

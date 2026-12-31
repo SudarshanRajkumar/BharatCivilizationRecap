@@ -1,4 +1,5 @@
 import type { Pos } from '../atlas'
+import { base } from '../base'
 // Local Terrarium tiles, 256 px. Only zoom 4 to 6 ship with the atlas, so one pixel is about 2 km.
 // They guide the skyline and hill size. They never set walkable detail, and nothing is exaggerated here.
 export const demZoom = 6
@@ -84,7 +85,7 @@ export async function readTerrain(pos: Pos, timeout = 6000): Promise<Terrain> {
         if (tx < range.x0 || tx >= range.x1 || ty < range.y0 || ty >= range.y1) continue
         jobs.push(
           (async () => {
-            const res = await fetch('/dem/' + demZoom + '/' + tx + '/' + ty + '.png', { signal: stop })
+            const res = await fetch(base + '/dem/' + demZoom + '/' + tx + '/' + ty + '.png', { signal: stop })
             if (!res.ok) return
             const im = await createImageBitmap(await res.blob(), { colorSpaceConversion: 'none' })
             const c = document.createElement('canvas')

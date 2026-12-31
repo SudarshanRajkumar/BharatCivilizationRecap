@@ -517,7 +517,7 @@ header.glass {
   position: relative;
   background:
     linear-gradient(0deg, #0e1c29 0%, #0e1c2990 23%, transparent 65%),
-    url('/ghats.webp') center 49% / cover;
+    url('../public/ghats.webp') center 49% / cover;
 }
 .hero h2 {
   display: flex;
@@ -1244,7 +1244,7 @@ summary {
     height: 43px;
     background:
       linear-gradient(90deg, #0f1b29, #0f1b29d9 46%, #0f1b2955),
-      url('/ghats.webp') center/cover;
+      url('../public/ghats.webp') center/cover;
   }
   .hero h2 {
     font-size: 1.02rem;

@@ -5,6 +5,7 @@ import { Compass } from './Compass'
 import { useAtlas } from '../lib/store'
 import { snapshot, stateEntries, population, type Pos, type Entry } from '../lib/atlas'
 import { atlasColor } from '../lib/style'
+import { base } from '../lib/base'
 import { paintLabels, type Hit, type XY } from '../lib/labels'
 import type { FeatureCollection, Geometry } from 'geojson'
 
@@ -98,7 +99,7 @@ export default function CanvasMap() {
     function load(name: string) {
       if (shapes[name]) return
       shapes[name] = []
-      fetch((name.startsWith('h/') ? '/history/' + name.slice(2) : '/geo/' + name) + '.json')
+      fetch(base + (name.startsWith('h/') ? '/history/' + name.slice(2) : '/geo/' + name) + '.json')
         .then((r) => r.json())
         .then((fc) => {
           shapes[name] = compile(fc)
@@ -162,7 +163,7 @@ export default function CanvasMap() {
         for (let x = Math.floor(-tx / step); x < Math.ceil((w - tx) / step); x++)
           for (let y = Math.floor(-ty / step); y < Math.ceil((h - ty) / step); y++) {
             if (x < (n * 36) / 64 || x >= (n * 56) / 64 || y < (n * 20) / 64 || y >= (n * 36) / 64) continue
-            const key = '/terrain/' + level + '/' + x + '/' + y + '.webp'
+            const key = base + '/terrain/' + level + '/' + x + '/' + y + '.webp'
             let im = images.get(key)
             if (!im) {
               im = new Image()
@@ -194,7 +195,7 @@ export default function CanvasMap() {
               y < Math.min(223, Math.ceil((h - ty) / scale));
               y++
             ) {
-              const key = '/hills/9/' + x + '/' + y + '.webp'
+              const key = base + '/hills/9/' + x + '/' + y + '.webp'
               let im = images.get(key)
               if (!im) {
                 im = new Image()

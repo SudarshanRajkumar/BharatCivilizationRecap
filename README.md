@@ -164,6 +164,16 @@ The unit tests validate administrative geometry, priority locations, all civil y
 
 Import the directory containing package.json into a Vercel project or deploy from that directory with the Vercel CLI. The included vercel.json uses the Next.js framework, `npm run build` and the `out` directory. No secrets are needed. Check a preview deployment before assigning a public domain. The included assets are static and are served from the same origin. There is no persistence service for cross-device saves.
 
+### GitHub Pages
+
+Every push to `main` runs `.github/workflows/pages.yml`, which checks, builds and deploys the site to [sudarshanrajkumar.github.io/BharatCivilizationRecap](https://sudarshanrajkumar.github.io/BharatCivilizationRecap/). In the repository settings, the Pages source must be **GitHub Actions**. Pages serves the site from a folder, so the workflow builds with that folder name. To do the same by hand:
+
+```sh
+NEXT_PUBLIC_BASE_PATH=/BharatCivilizationRecap npm run build
+```
+
+Leave the variable unset for local use and for Vercel.
+
 ## Design notes
 
 The reference at [USA Civilization](https://karpathy.ai/usaciv/) was inspected visually. Its interface showed a hex map, national indicators, city/state search, map lenses, minimap and almanac. Its help described pan, scroll and pinch zoom, keyboard controls and click-through panels. No assumption was made about its internal renderer or backend. BharatCiv uses an independent implementation, Indian data and original art direction.

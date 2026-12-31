@@ -8,13 +8,16 @@ import WorldGate from '../components/WorldGate'
 import { Timeline, TimeBadge } from '../components/Timeline'
 import { useAtlas } from '../lib/store'
 import { nextYear } from '../lib/controller'
+import { base } from '../lib/base'
 import { type Entry, type Place } from '../lib/atlas'
 export default function Page() {
   const { light, patch, open, game, panel, view, playing, speed, dirty } = useAtlas()
   const [failed, setFailed] = useState(false)
   useEffect(() => {
     let alive = true
-    Promise.all(['/geo/places.json', '/geo/waterways.json'].map((url) => fetch(url).then((r) => r.json())))
+    Promise.all(
+      ['/geo/places.json', '/geo/waterways.json'].map((url) => fetch(base + url).then((r) => r.json()))
+    )
       .then(([places, water]) => {
         if (alive)
           patch({

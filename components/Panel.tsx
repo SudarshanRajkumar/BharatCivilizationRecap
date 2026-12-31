@@ -55,6 +55,7 @@ import {
 import { Dates } from './Timeline'
 import { EntryRow } from './Header'
 import Simulation from './Simulation'
+import { base } from '../lib/base'
 import { EnterCity, worldsNear } from './EnterWorld'
 export function Ref({ url, children }: { url: string; children: React.ReactNode }) {
   return (
@@ -493,7 +494,7 @@ function Sources() {
         timings and unsupported troop estimates are omitted.
       </p>
       <Ref url={links.history}>Historical Basemaps · A. Ourednik et al.</Ref>
-      <Ref url="/history/COPYING.txt">Modified regional extracts · GPL 3.0</Ref>
+      <Ref url={base + '/history/COPYING.txt'}>Modified regional extracts · GPL 3.0</Ref>
       <h3>Geography & statistics</h3>
       <p>
         Natural Earth uses de facto boundaries. Disputed areas, including Kashmir and parts of the Himalayan

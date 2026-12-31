@@ -7,6 +7,7 @@ import { basemap, styler, addGrid } from '../lib/style'
 import { stateEntries, type Pos, snapshot, type Entry } from '../lib/atlas'
 import { paintLabels, type Hit } from '../lib/labels'
 import { Compass } from './Compass'
+import { base } from '../lib/base'
 import type { MapboxOverlay } from '@deck.gl/mapbox'
 
 export default function AtlasMap() {
@@ -286,7 +287,7 @@ export default function AtlasMap() {
     if (!m.getSource('dem'))
       m.addSource('dem', {
         type: 'raster-dem',
-        tiles: [location.origin + '/dem/{z}/{x}/{y}.png'],
+        tiles: [location.origin + base + '/dem/{z}/{x}/{y}.png'],
         tileSize: 256,
         encoding: 'terrarium',
         minzoom: 4,
